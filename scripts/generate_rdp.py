@@ -181,9 +181,9 @@ def generate(source, keys_header):
         if len(entries) != 1:
             continue
         changed = rdp_binding(entries[0], aliases)
-        if changed == entries[0]:
-            continue
         layer_prop = re.search(r"\blayers\s*=\s*<([^>]*)>\s*;", original)
+        if changed == entries[0] and layer_prop is None:
+            continue
         if layer_prop:
             terms = layer_prop[1].split()
             normal_names = ("ALPHA", "ARROW", "NUM", "MOUSE", "SYM", "FN", "ALLOW", "SYS")
