@@ -30,6 +30,11 @@
 #define ALLOW 6
 #define SYS 7
 
+// TOTEM-PLA 2026.11.30-r3: optional RDP mode.
+#define RDP 8
+#define RDP_SYM 9
+#define RDP_SYS 10
+
 &mt {
     quick-tap-ms = <100>;
     global-quick-tap;
@@ -99,7 +104,14 @@
         };
 
         TASKMGR {
+            layers = <0 1 2 3 4 5 6 7>;
             bindings = <&kp LC(LS(ESCAPE))>;
+            key-positions = <10 21 0>;
+        };
+
+        TASKMGR_RDP {
+            layers = <RDP RDP_SYM RDP_SYS>;
+            bindings = <&rdp_chord LC(LSHFT) LC(LS(ESCAPE))>;
             key-positions = <10 21 0>;
         };
 
@@ -109,7 +121,14 @@
         };
 
         ALFTF4 {
+            layers = <0 1 2 3 4 5 6 7>;
             bindings = <&kp LA(F4)>;
+            key-positions = <1 2>;
+        };
+
+        ALFTF4_RDP {
+            layers = <RDP RDP_SYM RDP_SYS>;
+            bindings = <&rdp_chord LALT LA(F4)>;
             key-positions = <1 2>;
         };
 
@@ -124,7 +143,14 @@
         };
 
         COMBO_UNDERSOCRE {
+            layers = <0 1 2 3 4 5 6 7>;
             bindings = <&kp UNDER>;
+            key-positions = <6 16>;
+        };
+
+        COMBO_UNDERSOCRE_RDP {
+            layers = <RDP RDP_SYM RDP_SYS>;
+            bindings = <&rdp_chord LSHFT UNDER>;
             key-positions = <6 16>;
         };
 
@@ -134,17 +160,38 @@
         };
 
         COMBO_PLUS {
+            layers = <0 1 2 3 4 5 6 7>;
             bindings = <&kp PLUS>;
             key-positions = <18 8>;
         };
 
+        COMBO_PLUS_RDP {
+            layers = <RDP RDP_SYM RDP_SYS>;
+            bindings = <&rdp_chord LSHFT PLUS>;
+            key-positions = <18 8>;
+        };
+
         COMBO_LPAR {
+            layers = <0 1 2 3 4 5 6 7>;
             bindings = <&kp LEFT_PARENTHESIS>;
             key-positions = <3 13>;
         };
 
+        COMBO_LPAR_RDP {
+            layers = <RDP RDP_SYM RDP_SYS>;
+            bindings = <&rdp_chord LSHFT LEFT_PARENTHESIS>;
+            key-positions = <3 13>;
+        };
+
         COMBO_RPAR {
+            layers = <0 1 2 3 4 5 6 7>;
             bindings = <&kp RIGHT_PARENTHESIS>;
+            key-positions = <4 14>;
+        };
+
+        COMBO_RPAR_RDP {
+            layers = <RDP RDP_SYM RDP_SYS>;
+            bindings = <&rdp_chord LSHFT RIGHT_PARENTHESIS>;
             key-positions = <4 14>;
         };
 
@@ -159,22 +206,50 @@
         };
 
         COMBO_FIND {
+            layers = <0 1 2 3 4 5 6 7>;
             bindings = <&kp LC(F)>;
             key-positions = <12 13 14>;
         };
 
+        COMBO_FIND_RDP {
+            layers = <RDP RDP_SYM RDP_SYS>;
+            bindings = <&rdp_chord LCTRL LC(F)>;
+            key-positions = <12 13 14>;
+        };
+
         COMBO_SAVE {
+            layers = <0 1 2 3 4 5 6 7>;
             bindings = <&kp LC(S)>;
             key-positions = <11 12>;
         };
 
+        COMBO_SAVE_RDP {
+            layers = <RDP RDP_SYM RDP_SYS>;
+            bindings = <&rdp_chord LCTRL LC(S)>;
+            key-positions = <11 12>;
+        };
+
         COMBO_TABCLOSE {
+            layers = <0 1 2 3 4 5 6 7>;
             bindings = <&kp LC(W)>;
             key-positions = <12 1>;
         };
 
+        COMBO_TABCLOSE_RDP {
+            layers = <RDP RDP_SYM RDP_SYS>;
+            bindings = <&rdp_chord LCTRL LC(W)>;
+            key-positions = <12 1>;
+        };
+
         COMBO_SCREENSHOT {
+            layers = <0 1 2 3 4 5 6 7>;
             bindings = <&kp LG(LS(S))>;
+            key-positions = <10 11 13>;
+        };
+
+        COMBO_SCREENSHOT_RDP {
+            layers = <RDP RDP_SYM RDP_SYS>;
+            bindings = <&rdp_chord LG(LSHFT) LG(LS(S))>;
             key-positions = <10 11 13>;
         };
 
@@ -189,12 +264,26 @@
         };
 
         FLUENT {
+            layers = <0 1 2 3 4 5 6 7>;
             bindings = <&kp LC(LA(LS(SPACE)))>;
             key-positions = <11 12 13 33>;
         };
 
+        FLUENT_RDP {
+            layers = <RDP RDP_SYM RDP_SYS>;
+            bindings = <&rdp_chord LC(LA(LSHFT)) LC(LA(LS(SPACE)))>;
+            key-positions = <11 12 13 33>;
+        };
+
         FS_SC_1 {
+            layers = <0 1 2 3 4 5 6 7>;
             bindings = <&kp LC(LA(LS(B)))>;
+            key-positions = <25 24>;
+        };
+
+        FS_SC_1_RDP {
+            layers = <RDP RDP_SYM RDP_SYS>;
+            bindings = <&rdp_chord LC(LA(LSHFT)) LC(LA(LS(B)))>;
             key-positions = <25 24>;
         };
 
@@ -204,17 +293,38 @@
         };
 
         FS_SC_2 {
+            layers = <0 1 2 3 4 5 6 7>;
             bindings = <&kp LC(LA(LS(B)))>;
             key-positions = <5 6>;
         };
 
+        FS_SC_2_RDP {
+            layers = <RDP RDP_SYM RDP_SYS>;
+            bindings = <&rdp_chord LC(LA(LSHFT)) LC(LA(LS(B)))>;
+            key-positions = <5 6>;
+        };
+
         FS_WIN_1 {
+            layers = <0 1 2 3 4 5 6 7>;
             bindings = <&kp LC(LA(LS(T)))>;
             key-positions = <23 24>;
         };
 
+        FS_WIN_1_RDP {
+            layers = <RDP RDP_SYM RDP_SYS>;
+            bindings = <&rdp_chord LC(LA(LSHFT)) LC(LA(LS(T)))>;
+            key-positions = <23 24>;
+        };
+
         FS_WIN_2 {
+            layers = <0 1 2 3 4 5 6 7>;
             bindings = <&kp LC(LA(LS(T)))>;
+            key-positions = <6 7>;
+        };
+
+        FS_WIN_2_RDP {
+            layers = <RDP RDP_SYM RDP_SYS>;
+            bindings = <&rdp_chord LC(LA(LSHFT)) LC(LA(LS(T)))>;
             key-positions = <6 7>;
         };
     };
@@ -322,11 +432,59 @@
     };
 
     macros {
+
+        // RDP only: separate modifier down, key down, key up, modifier up.
+        // Each down/up stage has 40 ms spacing for BLE reports.
+        // Physical release resumes the macro, preserving held keys and repeat.
+        rdp_chord: rdp_chord {
+            compatible = "zmk,behavior-macro-two-param";
+            label = "RDP_CHORD";
+            #binding-cells = <2>;
+            wait-ms = <40>;
+            bindings
+                = <&macro_param_1to1>, <&macro_press &kp MACRO_PLACEHOLDER>
+                , <&macro_param_2to1>, <&macro_press &kp MACRO_PLACEHOLDER>
+                , <&macro_pause_for_release>
+                , <&macro_param_2to1>, <&macro_release &kp MACRO_PLACEHOLDER>
+                , <&macro_wait_time 0>
+                , <&macro_param_1to1>, <&macro_release &kp MACRO_PLACEHOLDER>;
+        };
+
+        rdp_status_off: rdp_status_off {
+            compatible = "zmk,behavior-macro";
+            label = "RDP_STATUS_OFF";
+            #binding-cells = <0>;
+            tap-ms = <40>;
+            wait-ms = <40>;
+            bindings = <&kp R &kp D &kp P &kp O &kp F &kp F>;
+        };
+
+        rdp_status_on: rdp_status_on {
+            compatible = "zmk,behavior-macro";
+            label = "RDP_STATUS_ON";
+            #binding-cells = <0>;
+            tap-ms = <40>;
+            wait-ms = <40>;
+            bindings = <&kp R &kp D &kp P &kp O &kp N>;
+        };
         WINMINIMIZE: winminimize {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings = <&kp LA(SPACE) &kp N>;
             label = "WINMINIMIZE";
+        };
+    };
+
+
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+        rdp_symbols {
+            if-layers = <SYM RDP>;
+            then-layer = <RDP_SYM>;
+        };
+        rdp_system {
+            if-layers = <SYS RDP>;
+            then-layer = <RDP_SYS>;
         };
     };
 
@@ -410,10 +568,41 @@
             label = "SYS";
             bindings = <
             &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4     &none  &none  &none  &none  &none
-            &kp F23       &kp F24       &none         &none         &out OUT_TOG     &none  &none  &none  &none  &none
+            &kp F23       &kp F24       &to RDP       &to ALPHA     &out OUT_TOG     &rdp_status_off  &none  &none  &none  &none
 &bt BT_CLR  &kp LC(Z)     &kp LC(X)     &kp LC(C)     &kp LC(V)     &kp LC(LA(V))    &none  &none  &none  &none  &none  &none
                                         &bootloader   &soft_off     &none            &none  &none  &none
             >;
         };
+        // The transparent flag keeps all existing layer-tap targets intact.
+        RDP_layer {
+            label = "RDP";
+            bindings = <
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+        };
+
+        RDP_SYM_layer {
+            label = "RDP_SYM";
+            bindings = <
+       &rdp_chord LSHFT TILDE          &rdp_chord LSHFT AMPERSAND    &rdp_chord LSHFT ASTERISK  &rdp_chord LSHFT LEFT_PARENTHESIS  &rdp_chord LSHFT RIGHT_PARENTHESIS    &rdp_chord LSHFT TILDE          &rdp_chord LSHFT AMPERSAND    &rdp_chord LSHFT ASTERISK  &rdp_chord LSHFT LEFT_PARENTHESIS  &rdp_chord LSHFT RIGHT_PARENTHESIS
+       &kp LEFT_BRACKET   &rdp_chord LSHFT DOLLAR       &rdp_chord LSHFT PERCENT   &rdp_chord LSHFT CARET             &kp MINUS                &kp LEFT_BRACKET   &rdp_chord LSHFT DOLLAR       &rdp_chord LSHFT PERCENT   &rdp_chord LSHFT CARET             &kp MINUS
+&none  &kp RIGHT_BRACKET  &rdp_chord LSHFT EXCLAMATION  &rdp_chord LSHFT AT_SIGN   &rdp_chord LSHFT HASH              &kp NON_US_BACKSLASH     &kp RIGHT_BRACKET  &rdp_chord LSHFT EXCLAMATION  &rdp_chord LSHFT AT_SIGN   &rdp_chord LSHFT HASH              &kp NON_US_BACKSLASH   &none
+                                           &none         &none                 &none                    &none              &none            &none
+            >;
+        };
+
+        RDP_SYS_layer {
+            label = "RDP_SYS";
+            bindings = <
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &rdp_status_on  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+        };
+
     };
 };
