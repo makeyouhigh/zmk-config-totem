@@ -84,6 +84,26 @@ class GeneratedRdpTests(unittest.TestCase):
         mirrored = self.block(built, "combos", "COMBO_SAVE_RDP")
         self.assertEqual(rdp.bindings(mirrored), ["&rdp_chord LALT LA(G)"])
 
+    def test_modifier_removal_keeps_combo_available_in_rdp(self):
+        changed = self.source.replace("bindings = <&kp LC(S)>;",
+                                      "bindings = <&kp F2>;", 1)
+        mirrored = self.block(self.build(changed), "combos", "COMBO_SAVE_RDP")
+        self.assertEqual(rdp.bindings(mirrored), ["&kp F2"])
+
+    def test_scoped_macro_combo_is_mirrored(self):
+        changed = self.source.replace("bindings = <&kp LC(S)>;",
+                                      "bindings = <&WINMINIMIZE>;", 1)
+        mirrored = self.block(self.build(changed), "combos", "COMBO_SAVE_RDP")
+        self.assertEqual(rdp.bindings(mirrored), ["&WINMINIMIZE"])
+
+    def test_global_modified_combo_is_split_into_two_modes(self):
+        changed = self.source.replace("layers = <0 1 2 3 4 5 6 7>;", "", 1)
+        built = self.build(changed)
+        original = self.block(built, "combos", "COMBO_SAVE")
+        mirrored = self.block(built, "combos", "COMBO_SAVE_RDP")
+        self.assertIn("layers = <0 1 2 3 4 5 6 7>;", original)
+        self.assertIn("layers = <RDP RDP_ARROW", mirrored)
+
     def test_custom_alias_and_nested_modifiers(self):
         changed = "#define CUSTOM_SYMBOL LC(LS(N8))\n" + self.edit_layer(
             self.source, "SYM_layer",
