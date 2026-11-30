@@ -30,7 +30,7 @@
 #define ALLOW 6
 #define SYS 7
 
-// TOTEM-PLA 2026.11.30-r4: RDP layer names reported to KeyBeacon.
+// TOTEM-PLA 2026.11.30-r5: edit normal layers only; RDP slots are generated before build.
 #define RDP 8
 #define RDP_ARROW 9
 #define RDP_NUM 10
@@ -114,12 +114,6 @@
             key-positions = <10 21 0>;
         };
 
-        TASKMGR_RDP {
-            layers = <RDP RDP_ARROW RDP_NUM RDP_MOUSE RDP_SYM RDP_FN RDP_ALLOW RDP_SYS>;
-            bindings = <&rdp_chord LC(LSHFT) LC(LS(ESCAPE))>;
-            key-positions = <10 21 0>;
-        };
-
         COMBO_F2 {
             bindings = <&kp F2>;
             key-positions = <0 1>;
@@ -128,12 +122,6 @@
         ALFTF4 {
             layers = <0 1 2 3 4 5 6 7>;
             bindings = <&kp LA(F4)>;
-            key-positions = <1 2>;
-        };
-
-        ALFTF4_RDP {
-            layers = <RDP RDP_ARROW RDP_NUM RDP_MOUSE RDP_SYM RDP_FN RDP_ALLOW RDP_SYS>;
-            bindings = <&rdp_chord LALT LA(F4)>;
             key-positions = <1 2>;
         };
 
@@ -153,12 +141,6 @@
             key-positions = <6 16>;
         };
 
-        COMBO_UNDERSOCRE_RDP {
-            layers = <RDP RDP_ARROW RDP_NUM RDP_MOUSE RDP_SYM RDP_FN RDP_ALLOW RDP_SYS>;
-            bindings = <&rdp_chord LSHFT UNDER>;
-            key-positions = <6 16>;
-        };
-
         COMBO_EQUAL {
             bindings = <&kp EQUAL>;
             key-positions = <17 7>;
@@ -170,33 +152,15 @@
             key-positions = <18 8>;
         };
 
-        COMBO_PLUS_RDP {
-            layers = <RDP RDP_ARROW RDP_NUM RDP_MOUSE RDP_SYM RDP_FN RDP_ALLOW RDP_SYS>;
-            bindings = <&rdp_chord LSHFT PLUS>;
-            key-positions = <18 8>;
-        };
-
         COMBO_LPAR {
             layers = <0 1 2 3 4 5 6 7>;
             bindings = <&kp LEFT_PARENTHESIS>;
             key-positions = <3 13>;
         };
 
-        COMBO_LPAR_RDP {
-            layers = <RDP RDP_ARROW RDP_NUM RDP_MOUSE RDP_SYM RDP_FN RDP_ALLOW RDP_SYS>;
-            bindings = <&rdp_chord LSHFT LEFT_PARENTHESIS>;
-            key-positions = <3 13>;
-        };
-
         COMBO_RPAR {
             layers = <0 1 2 3 4 5 6 7>;
             bindings = <&kp RIGHT_PARENTHESIS>;
-            key-positions = <4 14>;
-        };
-
-        COMBO_RPAR_RDP {
-            layers = <RDP RDP_ARROW RDP_NUM RDP_MOUSE RDP_SYM RDP_FN RDP_ALLOW RDP_SYS>;
-            bindings = <&rdp_chord LSHFT RIGHT_PARENTHESIS>;
             key-positions = <4 14>;
         };
 
@@ -216,21 +180,9 @@
             key-positions = <12 13 14>;
         };
 
-        COMBO_FIND_RDP {
-            layers = <RDP RDP_ARROW RDP_NUM RDP_MOUSE RDP_SYM RDP_FN RDP_ALLOW RDP_SYS>;
-            bindings = <&rdp_chord LCTRL LC(F)>;
-            key-positions = <12 13 14>;
-        };
-
         COMBO_SAVE {
             layers = <0 1 2 3 4 5 6 7>;
             bindings = <&kp LC(S)>;
-            key-positions = <11 12>;
-        };
-
-        COMBO_SAVE_RDP {
-            layers = <RDP RDP_ARROW RDP_NUM RDP_MOUSE RDP_SYM RDP_FN RDP_ALLOW RDP_SYS>;
-            bindings = <&rdp_chord LCTRL LC(S)>;
             key-positions = <11 12>;
         };
 
@@ -240,21 +192,9 @@
             key-positions = <12 1>;
         };
 
-        COMBO_TABCLOSE_RDP {
-            layers = <RDP RDP_ARROW RDP_NUM RDP_MOUSE RDP_SYM RDP_FN RDP_ALLOW RDP_SYS>;
-            bindings = <&rdp_chord LCTRL LC(W)>;
-            key-positions = <12 1>;
-        };
-
         COMBO_SCREENSHOT {
             layers = <0 1 2 3 4 5 6 7>;
             bindings = <&kp LG(LS(S))>;
-            key-positions = <10 11 13>;
-        };
-
-        COMBO_SCREENSHOT_RDP {
-            layers = <RDP RDP_ARROW RDP_NUM RDP_MOUSE RDP_SYM RDP_FN RDP_ALLOW RDP_SYS>;
-            bindings = <&rdp_chord LG(LSHFT) LG(LS(S))>;
             key-positions = <10 11 13>;
         };
 
@@ -274,21 +214,9 @@
             key-positions = <11 12 13 33>;
         };
 
-        FLUENT_RDP {
-            layers = <RDP RDP_ARROW RDP_NUM RDP_MOUSE RDP_SYM RDP_FN RDP_ALLOW RDP_SYS>;
-            bindings = <&rdp_chord LC(LA(LSHFT)) LC(LA(LS(SPACE)))>;
-            key-positions = <11 12 13 33>;
-        };
-
         FS_SC_1 {
             layers = <0 1 2 3 4 5 6 7>;
             bindings = <&kp LC(LA(LS(B)))>;
-            key-positions = <25 24>;
-        };
-
-        FS_SC_1_RDP {
-            layers = <RDP RDP_ARROW RDP_NUM RDP_MOUSE RDP_SYM RDP_FN RDP_ALLOW RDP_SYS>;
-            bindings = <&rdp_chord LC(LA(LSHFT)) LC(LA(LS(B)))>;
             key-positions = <25 24>;
         };
 
@@ -303,21 +231,9 @@
             key-positions = <5 6>;
         };
 
-        FS_SC_2_RDP {
-            layers = <RDP RDP_ARROW RDP_NUM RDP_MOUSE RDP_SYM RDP_FN RDP_ALLOW RDP_SYS>;
-            bindings = <&rdp_chord LC(LA(LSHFT)) LC(LA(LS(B)))>;
-            key-positions = <5 6>;
-        };
-
         FS_WIN_1 {
             layers = <0 1 2 3 4 5 6 7>;
             bindings = <&kp LC(LA(LS(T)))>;
-            key-positions = <23 24>;
-        };
-
-        FS_WIN_1_RDP {
-            layers = <RDP RDP_ARROW RDP_NUM RDP_MOUSE RDP_SYM RDP_FN RDP_ALLOW RDP_SYS>;
-            bindings = <&rdp_chord LC(LA(LSHFT)) LC(LA(LS(T)))>;
             key-positions = <23 24>;
         };
 
@@ -327,11 +243,6 @@
             key-positions = <6 7>;
         };
 
-        FS_WIN_2_RDP {
-            layers = <RDP RDP_ARROW RDP_NUM RDP_MOUSE RDP_SYM RDP_FN RDP_ALLOW RDP_SYS>;
-            bindings = <&rdp_chord LC(LA(LSHFT)) LC(LA(LS(T)))>;
-            key-positions = <6 7>;
-        };
     };
 
     HOME_ROW_R: HOME_ROW_R {
@@ -481,7 +392,6 @@
         };
     };
 
-
     conditional_layers {
         compatible = "zmk,conditional-layers";
         rdp_arrow {
@@ -599,8 +509,9 @@
                                         &bootloader   &soft_off     &none            &none  &none  &none
             >;
         };
-        // Matching conditional overlays expose the layer actually in use.
-        // Full mirrors preserve priority when several source layers are active.
+        // Generated RDP slots: change normal layers 0-7 above, not these slots.
+        // scripts/generate_rdp.py replaces them in the build working copy.
+        // Full generated mirrors preserve priority with multiple active layers.
         RDP_layer {
             label = "RDP_ALPHA";
             bindings = <
@@ -614,72 +525,73 @@
         RDP_ARROW_layer {
             label = "RDP_ARROW";
             bindings = <
-           &none         &none         &none      &none           &none            &kp HOME       &kp PAGE_UP  &kp UP      &kp PAGE_DOWN  &kp NON_US_BACKSLASH
-           &kp LEFT_WIN  &kp LEFT_ALT  &kp LCTRL  &kp LEFT_SHIFT  &none            &kp END        &kp LEFT     &kp DOWN    &kp RIGHT      &kp APOSTROPHE
-&kp LC(Y)  &kp LC(Z)     &kp LC(X)     &kp LC(C)  &kp LC(V)       &kp LA(LC(V))    &kp LC(LA(V))  &kp LC(V)    &kp LC(C)   &kp LC(X)      &kp LC(Z)             &kp LC(Y)
-                                       &none      &none           &none            &none          &none        &kp DELETE
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
         RDP_NUM_layer {
             label = "RDP_NUM";
             bindings = <
-       &none  &none     &kp UP      &none      &none    &kp KP_DIVIDE    &kp N7        &kp N8        &kp N9        &kp KP_MINUS
-       &none  &kp LEFT  &kp DOWN    &kp RIGHT  &none    &kp KP_ASTERISK  &kp NUMBER_4  &kp N5        &kp NUMBER_6  &kp KP_PLUS
-&none  &none  &none     &none       &none      &none    &kp COMMA        &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp EQUAL     &none
-                        &kp DELETE  &none      &none    &kp BACKSPACE    &kp N0        &kp DOT
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
         RDP_MOUSE_layer {
             label = "RDP_MOUSE";
             bindings = <
-       &mkp MB4  &msc SCRL_LEFT  &mmv MOVE_UP    &msc SCRL_RIGHT  &msc SCRL_UP      &msc SCRL_UP    &msc SCRL_LEFT  &mmv MOVE_UP    &msc SCRL_RIGHT  &mkp MB4
-       &mkp MB5  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &msc SCRL_DOWN    &msc SCRL_DOWN  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &kp LC(W)
-&none  &none     &none           &none           &none            &none             &none           &none           &none           &none            &none      &none
-                                 &mkp LCLK       &mkp RCLK        &none             &mkp LCLK       &mkp MCLK       &mkp RCLK
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
         RDP_SYM_layer {
             label = "RDP_SYM";
             bindings = <
-       &rdp_chord LSHFT TILDE          &rdp_chord LSHFT AMPERSAND    &rdp_chord LSHFT ASTERISK  &rdp_chord LSHFT LEFT_PARENTHESIS  &rdp_chord LSHFT RIGHT_PARENTHESIS    &rdp_chord LSHFT TILDE          &rdp_chord LSHFT AMPERSAND    &rdp_chord LSHFT ASTERISK  &rdp_chord LSHFT LEFT_PARENTHESIS  &rdp_chord LSHFT RIGHT_PARENTHESIS
-       &kp LEFT_BRACKET   &rdp_chord LSHFT DOLLAR       &rdp_chord LSHFT PERCENT   &rdp_chord LSHFT CARET             &kp MINUS                &kp LEFT_BRACKET   &rdp_chord LSHFT DOLLAR       &rdp_chord LSHFT PERCENT   &rdp_chord LSHFT CARET             &kp MINUS
-&none  &kp RIGHT_BRACKET  &rdp_chord LSHFT EXCLAMATION  &rdp_chord LSHFT AT_SIGN   &rdp_chord LSHFT HASH              &kp NON_US_BACKSLASH     &kp RIGHT_BRACKET  &rdp_chord LSHFT EXCLAMATION  &rdp_chord LSHFT AT_SIGN   &rdp_chord LSHFT HASH              &kp NON_US_BACKSLASH   &none
-                                           &none         &none                 &none                    &none              &none            &none
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
         RDP_FN_layer {
             label = "RDP_FN";
             bindings = <
-       &none  &kp F7  &kp F8  &kp F9  &kp F10    &kp F7  &kp F8  &kp F9  &kp F10  &none
-       &none  &kp F4  &kp F5  &kp F6  &kp F11    &kp F4  &kp F5  &kp F6  &kp F11  &none
-&none  &none  &kp F1  &kp F2  &kp F3  &kp F12    &kp F1  &kp F2  &kp F3  &kp F12  &none  &none
-                      &none   &none   &none      &none   &none   &none
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
         RDP_ALLOW_layer {
             label = "RDP_ALLOW";
             bindings = <
-           &kp F12    &kp PAGE_DOWN  &kp UP_ARROW  &kp PAGE_UP  &kp HOME         &none  &none  &none  &none  &none
-           &none      &kp LEFT       &kp DOWN      &kp RIGHT    &kp END          &none  &none  &none  &none  &none
-&kp LC(Y)  &kp LC(Z)  &kp LC(X)      &kp LC(C)     &kp LC(V)    &kp LC(LA(V))    &none  &none  &none  &none  &none  &none
-                                     &none         &kp DELETE   &none            &none  &none  &none
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
         RDP_SYS_layer {
             label = "RDP_SYS";
             bindings = <
-            &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4     &none  &none  &none  &none  &none
-            &kp F23       &kp F24       &to RDP       &to ALPHA     &out OUT_TOG     &rdp_status_on  &none  &none  &none  &none
-&bt BT_CLR  &kp LC(Z)     &kp LC(X)     &kp LC(C)     &kp LC(V)     &kp LC(LA(V))    &none  &none  &none  &none  &none  &none
-                                        &bootloader   &soft_off     &none            &none  &none  &none
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
     };
 };
+
