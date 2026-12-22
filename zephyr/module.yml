@@ -1,0 +1,3 @@
+name: totem-pla-session
+build:
+  cmake: .
