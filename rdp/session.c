@@ -81,7 +81,8 @@ int __wrap_zmk_hog_send_keyboard_report(struct zmk_hid_keyboard_report_body *rep
     k_mutex_lock(&pla_lock, K_FOREVER);
     bool enabled = pla_active(&state, k_uptime_get(), active_profile());
     // Retain only the current rollover state needed to release a held carrier.
-    if (enabled && (report->modifiers & PLA_SPECIAL)) {
+    if (enabled && (pla_held(report->modifiers, report->keys, sizeof(report->keys)) &
+                    pla_mask(state.extended))) {
         last = *report;
     } else {
         memset(&last, 0, sizeof(last));
@@ -100,7 +101,7 @@ static void expire(struct k_work *work) {
     } else {
         state.deadline = 0;
         owner = -1;
-        if (state.translated && state.previous && active_profile() == state.profile) {
+        if ((state.translated & state.previous) && active_profile() == state.profile) {
             emit(last, false);
         }
         memset(&last, 0, sizeof(last));
@@ -114,7 +115,8 @@ static void expire(struct k_work *work) {
 static ssize_t set_focus(struct bt_conn *conn, const struct bt_gatt_attr *attr, const void *buf,
                          uint16_t len, uint16_t offset, uint8_t flags) {
     const uint8_t *p = buf;
-    if (offset || flags || len != 4 || memcmp(p, "RK1", 3) || p[3] > 1) {
+    if (offset || flags || len != 4 || memcmp(p, "RK", 2) ||
+        (p[2] != '1' && p[2] != '2') || p[3] > 1) {
         return BT_GATT_ERR(BT_ATT_ERR_INVALID_ATTRIBUTE_LEN);
     }
     struct bt_conn *selected = zmk_ble_active_profile_conn();
@@ -130,6 +132,7 @@ static ssize_t set_focus(struct bt_conn *conn, const struct bt_gatt_attr *attr, 
         return BT_GATT_ERR(BT_ATT_ERR_UNLIKELY);
     }
     state.profile = profile;
+    state.extended = p[2] == '2';
     owner = p[3] ? bt_conn_index(conn) : -1;
     state.deadline = p[3] ? k_uptime_get() + PLA_TIMEOUT_MS : 0;
     // The worker reconciles the current state, then arms the expiry timer.
